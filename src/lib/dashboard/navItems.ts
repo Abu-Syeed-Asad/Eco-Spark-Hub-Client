@@ -60,9 +60,14 @@ export const UserNavItems: NavSection[] = [{
       icon:"PlusSquareIcon"
     },
     {
-      title: "Payment",
+      title: "Post-Payment",
       href: "/dashboard/user/payment",
       icon: "CreditCardIcon"
+    },
+    {
+      title: "Wallet",
+      href: "/dashboard/user/wallet",
+      icon: "Wallet",
     },
 
   ]
@@ -83,7 +88,7 @@ export const AdminNavItems: NavSection[] = [
         icon: "SeeIcon",
       },
       {
-        title: "All-Payment",
+        title: "All-Post-Payment",
         href: "/dashboard/admin/all-payment",
         icon: "CreditCardIcon",
       },
@@ -96,6 +101,11 @@ export const AdminNavItems: NavSection[] = [
         title: "All-Category",
         href: "/dashboard/admin/all-category",
         icon: "FolderTree",
+      },
+      {
+        title: "Wallet & Cash-outs",
+        href: "/dashboard/admin/wallet",
+        icon: "WalletCards",
       },
     ],
   },
