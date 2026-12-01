@@ -176,7 +176,7 @@ const AdminWalletPage = () => {
         </p>
         {companyAccountQuery.isLoading ? (
           <p className="mt-4 text-3xl font-bold text-emerald-800">Loading…</p>
-        ) : companyAccountQuery.isError ? (
+        ) : companyAccountQuery.isError || !companyAccountQuery.data ? (
           <p role="alert" className="mt-4 text-sm text-red-700">
             Unable to load company account balance. Check that the company-account migration has been applied.
           </p>
