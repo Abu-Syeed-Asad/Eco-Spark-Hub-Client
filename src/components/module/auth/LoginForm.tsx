@@ -39,10 +39,12 @@ const LoginForm = ({ redirectUrl }: LoginFormProps) => {
     onSubmit: async ({ value }) => {
       setServerError(null);
       try {
-        const redirectPath = await mutateAsync(value);
-        if (redirectPath) {
-          router.push(redirectPath as string);
+        const result = await mutateAsync(value);
+        if (!result.ok) {
+          setServerError(`Login failed: ${result.message}`);
+          return;
         }
+        router.push(result.redirectUrl);
       } catch (error: any) {
         setServerError(`Login failed: ${error?.message ?? String(error)}`);
       }
