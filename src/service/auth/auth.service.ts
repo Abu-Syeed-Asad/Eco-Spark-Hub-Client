@@ -1,7 +1,7 @@
-import { http } from "@/lib/axios/axios_instance";
+import { getApiBaseUrl, http } from "@/lib/axios/axios_instance";
 import { cookieUtils } from "@/lib/cookie/cookieUtils";
 import { cookies } from "next/headers";
-const BASE_API_URL = process.env.NEXT_PUBLIC_API_URL;
+const BASE_API_URL = getApiBaseUrl();
 
 export interface RefreshedAuthTokens {
   access_token: string;

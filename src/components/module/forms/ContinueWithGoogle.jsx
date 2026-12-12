@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
+import { getApiBaseUrl } from "@/lib/axios/axios_instance";
 
 const  ContinueWithGoogle =()=> {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+  const baseUrl = getApiBaseUrl();
   const googleLoginUrl = `${baseUrl}/auth/login/google`;
 
   return (

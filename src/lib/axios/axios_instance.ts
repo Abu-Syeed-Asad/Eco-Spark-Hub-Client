@@ -46,8 +46,16 @@ const getCookieHeaderFromServer = async () => {
     .join("; ");
 };
 
-const getApiBaseUrl = () => {
-  const raw = (process.env.NEXT_PUBLIC_API_URL ?? "").trim().replace(/\/+$/, "");
+export const getApiBaseUrl = () => {
+  const raw = (
+    process.env.BACKEND_URL ??
+    process.env.Backend_Url ??
+    process.env.NEXT_PUBLIC_BACKEND_URL ??
+    process.env.NEXT_PUBLIC_API_URL ??
+    ""
+  )
+    .trim()
+    .replace(/\/+$/, "");
   if (!raw) return raw;
   return raw.endsWith("/api/v1") ? raw : `${raw}/api/v1`;
 };
