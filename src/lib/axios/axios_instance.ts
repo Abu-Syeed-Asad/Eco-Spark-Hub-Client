@@ -46,6 +46,12 @@ const getCookieHeaderFromServer = async () => {
     .join("; ");
 };
 
+const getApiBaseUrl = () => {
+  const raw = (process.env.NEXT_PUBLIC_API_URL ?? "").trim().replace(/\/+$/, "");
+  if (!raw) return raw;
+  return raw.endsWith("/api/v1") ? raw : `${raw}/api/v1`;
+};
+
 export const axiosInstance = async () => {
   const cookieHeader =
     typeof window !== "undefined"
@@ -53,7 +59,7 @@ export const axiosInstance = async () => {
       : await getCookieHeaderFromServer();
 
   return axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_URL,
+    baseURL: getApiBaseUrl(),
     timeout: 30000,
     withCredentials: true,
     headers: {
