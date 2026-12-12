@@ -61,13 +61,11 @@ export const getApiBaseUrl = () => {
 };
 
 export const axiosInstance = async () => {
-  const cookieHeader =
-    typeof window !== "undefined"
-      ? getCookieHeaderFromClient()
-      : await getCookieHeaderFromServer();
+  const isBrowser = typeof window !== "undefined";
+  const cookieHeader = isBrowser ? "" : await getCookieHeaderFromServer();
 
   return axios.create({
-    baseURL: getApiBaseUrl(),
+    baseURL: isBrowser ? "/api/proxy" : getApiBaseUrl(),
     timeout: 30000,
     withCredentials: true,
     headers: {
